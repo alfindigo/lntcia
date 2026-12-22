@@ -1,0 +1,22 @@
+<div id="weather">Loading...</div>
+<script>
+async function showWeather(city) {
+  const box = document.getElementById("weather");
+  try {
+    const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`);
+    if (!geoRes.ok) throw new Error("City lookup failed");
+    const geo = await geoRes.json();
+    if (!geo.results) throw new Error("City not found");
+
+    const { name, latitude, longitude } = geo.results[0];
+    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m`);
+    if (!res.ok) throw new Error("Weather request failed");
+    const data = await res.json();
+
+    box.textContent = `${name}: ${data.current.temperature_2m} °C`;
+  } catch (error) {
+    box.textContent = error.message;
+  }
+}
+showWeather("Delhi");
+</script>

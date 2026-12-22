@@ -1,0 +1,11 @@
+<div id="options"></div>
+<script>
+const answers = ["HTML", "CSS", "JavaScript", "Python"];
+const container = document.getElementById("options");
+
+answers.forEach(answer => {
+  const button = document.createElement("button");
+  button.textContent = answer;
+  container.appendChild(button);
+});
+</script>

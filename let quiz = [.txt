@@ -1,0 +1,10 @@
+let quiz = [
+  { id: 1, question: "What is AJAX?", marks: 2 },
+  { id: 2, question: "What is JSON?", marks: 1 },
+  { id: 3, question: "What is API?", marks: 3 }
+];
+
+quiz.filter(q => q.marks > 1)
+    .forEach(q => console.log(q.question));
+// What is AJAX?
+// What is API?

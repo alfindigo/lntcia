@@ -1,0 +1,43 @@
+<h3 id="question"></h3>
+<div id="opts"></div>
+<p id="result">Score: 0</p>
+<button id="next">Next</button>
+<script>
+const quizData = [
+  { question: "What is AJAX used for?",
+    options: ["Styling", "Asynchronous requests", "Database design", "Compiling"],
+    answer: "Asynchronous requests" },
+  { question: "What does JSON stand for?",
+    options: ["JavaScript Object Notation", "Java Source Network", "Joined Script Object Name", "Java Standard Output"],
+    answer: "JavaScript Object Notation" },
+  { question: "Which method converts a JSON string to an object?",
+    options: ["JSON.stringify()", "JSON.parse()", "JSON.convert()", "JSON.object()"],
+    answer: "JSON.parse()" }
+];
+let score = 0;
+
+function loadQuestion() {
+  const q = quizData[Math.floor(Math.random() * quizData.length)];
+  document.getElementById("question").textContent = q.question;
+  const opts = document.getElementById("opts");
+  opts.innerHTML = "";
+  let answered = false;
+
+  q.options.forEach(option => {
+    const btn = document.createElement("button");
+    btn.textContent = option;
+    btn.onclick = () => {
+      if (answered) return;
+      answered = true;
+      const isCorrect = option === q.answer;
+      if (isCorrect) score += 2;
+      document.getElementById("result").textContent =
+        `${isCorrect ? "Correct!" : "Wrong!"} Score: ${score}`;
+    };
+    opts.appendChild(btn);
+  });
+}
+
+document.getElementById("next").onclick = loadQuestion;
+loadQuestion();
+</script>

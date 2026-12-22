@@ -1,0 +1,18 @@
+<p>What does DOM stand for?</p>
+<div id="choices">
+  <button>Document Object Model</button>
+  <button>Data Object Model</button>
+</div>
+<p id="score">Score: 0</p>
+<script>
+let score = 0;
+let answered = false;
+const correct = "Document Object Model";
+
+document.getElementById("choices").addEventListener("click", e => {
+  if (e.target.tagName !== "BUTTON" || answered) return;
+  answered = true;
+  score += e.target.textContent === correct ? 2 : 0;
+  document.getElementById("score").textContent = `Score: ${score}`;
+});
+</script>
